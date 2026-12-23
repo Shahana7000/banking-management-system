@@ -1,8 +1,10 @@
 package com.shahana.banking.Model;
 
 import java.util.Objects;
+import java.io.Serializable;
 
-public class Customer {
+public class Customer implements Serializable{
+    private static final long serialVersionUID = 1L;
     private int customerId;
     private String customerName;
     private String customerAddress;
