@@ -1,0 +1,8 @@
+# Compiled Java bytecode
+*.class
+bin/
+out/
+
+# Local runtime storage files
+data/
+*.dat

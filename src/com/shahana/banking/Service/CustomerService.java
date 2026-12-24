@@ -20,7 +20,7 @@ public class CustomerService {
     }
 
     public Customer registerCustomer(String name, String address, String phone, String email, String pan)
-            throws DuplicateCustomerException {
+        throws DuplicateCustomerException {
         int nextId = customerRepository.getNextCustomerId();
         Customer customer = validateAndBuildCustomer(nextId, name, address, phone, email, pan);
         ensureUniqueEmailAndPan(customer.getCustomerEmail(), customer.getCustomerPan(), null);
