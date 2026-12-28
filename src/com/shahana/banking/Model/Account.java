@@ -3,16 +3,18 @@ package com.shahana.banking.Model;
 import com.shahana.banking.Enum.AccountStatus;
 import com.shahana.banking.Enum.AccountType;
 import java.util.Objects;
+import java.io.Serializable;
 
 /**
  * Represents a bank account belonging to a customer.
  */
-public class Account {
+public class Account implements Serializable{
     private long accountNumber;
     private double accountBalance;
     private Customer customer;
     private AccountStatus status;
     private AccountType accountType;
+    private static final long serialVersionUID = 1L;
 
     public Account() {
         this.status = AccountStatus.ACTIVE;
