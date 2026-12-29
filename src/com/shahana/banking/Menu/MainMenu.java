@@ -10,11 +10,16 @@ public class MainMenu {
     private final Scanner scanner;
     private final CustomerMenu customerMenu;
     private final AccountMenu accountMenu;
+    private final TransactionMenu transactionMenu;
 
-    public MainMenu(Scanner scanner, CustomerMenu customerMenu, AccountMenu accountMenu) {
+    public MainMenu(Scanner scanner,
+                    CustomerMenu customerMenu,
+                    AccountMenu accountMenu,
+                    TransactionMenu transactionMenu) {
         this.scanner = Objects.requireNonNull(scanner, "Scanner cannot be null.");
         this.customerMenu = Objects.requireNonNull(customerMenu, "CustomerMenu cannot be null.");
         this.accountMenu = Objects.requireNonNull(accountMenu, "AccountMenu cannot be null.");
+        this.transactionMenu = Objects.requireNonNull(transactionMenu, "TransactionMenu cannot be null.");
     }
 
     public void start() {
@@ -30,11 +35,14 @@ public class MainMenu {
                 case 2:
                     accountMenu.start();
                     break;
+                case 3:
+                    transactionMenu.start();
+                    break;
                 case 0:
                     running = false;
                     break;
                 default:
-                    System.out.println("Invalid option. Please choose between 0 and 2.");
+                    System.out.println("Invalid option. Please choose between 0 and 3.");
                     break;
             }
         }
@@ -45,6 +53,7 @@ public class MainMenu {
         System.out.println("===== Banking Management System =====");
         System.out.println("1. Customer Management");
         System.out.println("2. Account Management");
+        System.out.println("3. Transaction Management");
         System.out.println("0. Exit");
     }
 

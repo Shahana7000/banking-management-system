@@ -3,10 +3,13 @@ package com.shahana.banking.Main;
 import com.shahana.banking.Menu.AccountMenu;
 import com.shahana.banking.Menu.CustomerMenu;
 import com.shahana.banking.Menu.MainMenu;
+import com.shahana.banking.Menu.TransactionMenu;
 import com.shahana.banking.Repository.AccountRepository;
 import com.shahana.banking.Repository.CustomerRepository;
+import com.shahana.banking.Repository.TransactionRepository;
 import com.shahana.banking.Service.AccountService;
 import com.shahana.banking.Service.CustomerService;
+import com.shahana.banking.Service.TransactionService;
 import java.util.Scanner;
 
 /**
@@ -18,13 +21,16 @@ public class BankingApplication {
         try (Scanner scanner = new Scanner(System.in)) {
             CustomerRepository customerRepository = new CustomerRepository();
             AccountRepository accountRepository = new AccountRepository();
+            TransactionRepository transactionRepository = new TransactionRepository();
 
             CustomerService customerService = new CustomerService(customerRepository);
             AccountService accountService = new AccountService(accountRepository, customerRepository);
+            TransactionService transactionService = new TransactionService(transactionRepository, accountService);
 
             CustomerMenu customerMenu = new CustomerMenu(scanner, customerService);
             AccountMenu accountMenu = new AccountMenu(scanner, accountService);
-            MainMenu mainMenu = new MainMenu(scanner, customerMenu, accountMenu);
+            TransactionMenu transactionMenu = new TransactionMenu(scanner, transactionService);
+            MainMenu mainMenu = new MainMenu(scanner, customerMenu, accountMenu, transactionMenu);
 
             System.out.println("Welcome to Banking Management System");
             mainMenu.start();
