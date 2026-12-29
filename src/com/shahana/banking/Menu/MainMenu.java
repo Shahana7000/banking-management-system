@@ -11,15 +11,21 @@ public class MainMenu {
     private final CustomerMenu customerMenu;
     private final AccountMenu accountMenu;
     private final TransactionMenu transactionMenu;
+    private final BeneficiaryMenu beneficiaryMenu;
+    private final CardMenu cardMenu;
 
     public MainMenu(Scanner scanner,
                     CustomerMenu customerMenu,
                     AccountMenu accountMenu,
-                    TransactionMenu transactionMenu) {
+                    TransactionMenu transactionMenu,
+                    BeneficiaryMenu beneficiaryMenu,
+                    CardMenu cardMenu) {
         this.scanner = Objects.requireNonNull(scanner, "Scanner cannot be null.");
         this.customerMenu = Objects.requireNonNull(customerMenu, "CustomerMenu cannot be null.");
         this.accountMenu = Objects.requireNonNull(accountMenu, "AccountMenu cannot be null.");
         this.transactionMenu = Objects.requireNonNull(transactionMenu, "TransactionMenu cannot be null.");
+        this.beneficiaryMenu = Objects.requireNonNull(beneficiaryMenu, "BeneficiaryMenu cannot be null.");
+        this.cardMenu = Objects.requireNonNull(cardMenu, "CardMenu cannot be null.");
     }
 
     public void start() {
@@ -38,11 +44,17 @@ public class MainMenu {
                 case 3:
                     transactionMenu.start();
                     break;
+                case 4:
+                    beneficiaryMenu.start();
+                    break;
+                case 5:
+                    cardMenu.start();
+                    break;
                 case 0:
                     running = false;
                     break;
                 default:
-                    System.out.println("Invalid option. Please choose between 0 and 3.");
+                    System.out.println("Invalid option. Please choose between 0 and 5.");
                     break;
             }
         }
@@ -54,6 +66,8 @@ public class MainMenu {
         System.out.println("1. Customer Management");
         System.out.println("2. Account Management");
         System.out.println("3. Transaction Management");
+        System.out.println("4. Beneficiary Management");
+        System.out.println("5. Debit Card Management");
         System.out.println("0. Exit");
     }
 
